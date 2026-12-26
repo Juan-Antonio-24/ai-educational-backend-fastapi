@@ -87,16 +87,14 @@ class UserFilterDTO(BaseModel):
     """DTO for filtering and paginating users."""
 
     full_name: str | None = Field(default=None, max_length=255)
-
     email: str | None = Field(default=None, max_length=255)
-
     role: Role | None = None
 
     control_number: str | None = Field(default=None, max_length=20)
     fingerprint_number: str | None = Field(default=None, max_length=50)
 
-    career: list[str] | None = None
-    academy: list[str] | None = None
+    career: list[int] | None = None
+    academy: list[int] | None = None
 
     semester: int | None = Field(default=None, gt=0)
 

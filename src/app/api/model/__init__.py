@@ -5,6 +5,11 @@ from .Career import Career
 from .Teacher import Teacher
 from .Student import Student
 from .PasswordResetToken import PasswordResetToken
+from .Subject import Subject
+from .Unit import Unit
+from .Subtopic import Subtopic
+from .InformationSource import InformationSource
+from .InformationSourceType import InformationSourceType
 
 __all__ = [
     "Role",
@@ -13,5 +18,10 @@ __all__ = [
     "Career",
     "Teacher",
     "Student",
-    "PasswordResetToken"
+    "PasswordResetToken",
+    "Subject",
+    "Unit",
+    "Subtopic",
+    "InformationSource",
+    "InformationSourceType"
 ]

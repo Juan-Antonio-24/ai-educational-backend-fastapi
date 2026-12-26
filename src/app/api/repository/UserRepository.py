@@ -50,15 +50,10 @@ class UserRepository:
     def _apply_filters(self, statement, filters: UserFilterDTO) -> Select:
         """Apply the specified filters to a user query."""
 
-        student_career = aliased(Career)
-        teacher_academy = aliased(Career)
-
         statement = (
             statement
             .outerjoin(User.student)
-            .outerjoin(student_career, Student.career_id == student_career.id)
             .outerjoin(User.teacher)
-            .outerjoin(teacher_academy, Teacher.academy_id == teacher_academy.id)
         )
 
         if filters.full_name and filters.full_name.strip():
@@ -104,23 +99,13 @@ class UserRepository:
         academic_conditions = []
 
         if filters.career:
-            academic_conditions.extend(
-                [
-                    func.unaccent(student_career.name).ilike(
-                        func.unaccent(f"%{career}%")
-                    )
-                    for career in filters.career
-                ]
+            academic_conditions.append(
+                Student.career_id.in_(filters.career)
             )
 
         if filters.academy:
-            academic_conditions.extend(
-                [
-                    func.unaccent(teacher_academy.name).ilike(
-                        func.unaccent(f"%{academy}%")
-                    )
-                    for academy in filters.academy
-                ]
+            academic_conditions.append(
+                Teacher.academy_id.in_(filters.academy)
             )
 
         if academic_conditions:

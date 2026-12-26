@@ -54,3 +54,12 @@ class CareerRepository:
     def delete(self, career: Career) -> None:
         """Delete a career from the current database session."""
         self.db.delete(career)
+        
+    def get_by_ids(self, career_ids: list[int]) -> list[Career]:
+        """Retrieve multiple careers by their primary keys."""
+        if not career_ids:
+            return []
+
+        return self.db.scalars(
+            select(Career).where(Career.id.in_(career_ids))
+        ).all()
